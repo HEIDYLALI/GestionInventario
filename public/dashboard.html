@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Inventario</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+  <main class="container">
+    <div class="card">
+
+      <h1 id="welcome">Bienvenido</h1>
+      <h2>Sistema de gestión de inventario</h2>
+
+      <p>Aquí se podrá consultar el estado del inventario y realizar movimientos.</p>
+
+      <div id="controlsWrapper">
+        <form id="searchForm">
+          <input id="searchInput" type="text" placeholder="Buscar por nombre o código" />
+          <button type="submit">🔍 Buscar</button>
+        </form>
+        <button id="agregarInv">+ Agregar</button>
+      </div>
+
+      <table id="results">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Stock</th>
+            <th>Cantidad</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+
+      <div class="bottom-buttons">
+        <button id="logoutBtn">Cerrar sesión</button>
+        <a href="/">Volver</a>
+      </div>
+
+    </div>
+  </main>
+
+<script>
+const API = "http://localhost:3000";
+
+// =============================
+// CARGAR ARTÍCULOS
+// =============================
+async function cargarArticulos() {
+  try {
+    const res = await fetch(`${API}/api/articulos`);
+    const data = await res.json();
+
+    const tbody = document.querySelector("#results tbody");
+    tbody.innerHTML = "";
+
+    data.forEach(item => {
+
+      let estado = "";
+      let estadoClass = "";
+
+      if (item.cantidad <= 0) {
+        estado = "Agotado";
+        estadoClass = "agotado-cell";
+      } else if (item.cantidad < item.stock) {
+        estado = "Bajo";
+        estadoClass = "bajo-cell";
+      } else {
+        estado = "Alto";
+        estadoClass = "alto-cell";
+      }
+
+      tbody.innerHTML += `
+        <tr>
+          <td>${item.codart_id}</td>
+          <td>${item.producto_name}</td>
+          <td>${item.stock}</td>
+          <td>${item.cantidad}</td>
+          <td class="${estadoClass}">${estado}</td>
+        </tr>
+      `;
+    });
+
+  } catch (error) {
+    console.error("Error al cargar artículos:", error);
+  }
+}
+
+// =============================
+// FILTRAR EN TABLA
+// =============================
+document.getElementById("searchForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const valor = document.getElementById("searchInput").value.toLowerCase();
+  const filas = document.querySelectorAll("#results tbody tr");
+
+  filas.forEach(fila => {
+    const codigo = fila.children[0].textContent.toLowerCase();
+    const nombre = fila.children[1].textContent.toLowerCase();
+
+    if (codigo.includes(valor) || nombre.includes(valor)) {
+      fila.style.display = "";
+    } else {
+      fila.style.display = "none";
+    }
+  });
+});
+
+// =============================
+// AGREGAR MOVIMIENTO
+// =============================
+document.getElementById("agregarInv").addEventListener("click", async () => {
+
+  const codigo = prompt("Código del artículo:");
+  const tipo = prompt("Tipo de movimiento (Ingreso / Salida):");
+  const cantidad = prompt("Cantidad:");
+
+  if (!codigo || !tipo || !cantidad) {
+    alert("Debes completar todos los campos");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API}/api/movimientos`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        articulo_id: parseInt(codigo),
+        tipo: tipo,
+        cantidad: parseInt(cantidad)
+      })
+    });
+
+    const data = await res.json();
+    alert(data.message);
+
+    cargarArticulos(); // 🔥 actualizar tabla
+
+  } catch (error) {
+    console.error("Error:", error);
+  }
+});
+
+// Ejecutar al cargar página
+window.addEventListener("DOMContentLoaded", cargarArticulos);
+
+// =============================
+// LOGIN Y LOGOUT
+// =============================
+(function(){
+  try {
+    const raw = localStorage.getItem('user');
+    if (!raw) return window.location.replace('/');
+    const user = JSON.parse(raw);
+    document.getElementById('welcome').textContent =
+      `Bienvenido, ${user.username}`;
+  } catch (e) {
+    return window.location.replace('/');
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('user');
+    window.location.replace('/');
+  });
+})();
+</script>
+
+</body>
+</html>

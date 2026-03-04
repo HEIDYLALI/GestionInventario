@@ -1,0 +1,186 @@
+:root {
+  --bg-dashboard: #f0f9f4;
+  --card-dashboard: #ffffff;
+  --accent-dashboard: #9ccc65;
+  --text-dark: #2d3436;
+  --text-light: #636e72;
+  --border-color: #dfe6e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: var(--bg-dashboard);
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-dark);
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card {
+  background: var(--card-dashboard);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 { font-size: 28px; margin: 0; }
+h2 { font-size: 18px; margin: 0; color: var(--accent-dashboard); }
+p { font-size: 14px; margin: 0; color: var(--text-light); }
+
+/* CONTROLES */
+#controlsWrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#searchForm {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+#searchForm input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+#searchForm button {
+  background: #64b5f6;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#searchForm button:hover {
+  background: #42a5f5;
+}
+
+#agregarInv {
+  background: #9ccc65;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#agregarInv:hover {
+  background: #8bc34a;
+}
+
+/* TABLA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+/* ESTADOS */
+.alto-cell {
+  background-color: #d4edda;
+  color: #2e7d32;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #4caf50;
+  border-radius: 6px;
+}
+
+.bajo-cell {
+  background-color: #fff3cd;
+  color: #b7791f;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #ffc107;
+  border-radius: 6px;
+}
+
+.agotado-cell {
+  background-color: #f8d7da;
+  color: #c62828;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #e53935;
+  border-radius: 6px;
+}
+
+/* BOTONES INFERIORES */
+.bottom-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+#logoutBtn {
+  background: #ff7675;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#logoutBtn:hover {
+  background: #d63031;
+}
+
+.bottom-buttons a {
+  background: #64b5f6;
+  color: white;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  #controlsWrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #searchForm {
+    flex-direction: column;
+  }
+
+  #searchForm input,
+  #searchForm button,
+  #agregarInv {
+    width: 100%;
+  }
+
+  .bottom-buttons {
+    flex-direction: column;
+  }
+
+  .bottom-buttons button,
+  .bottom-buttons a {
+    width: 100%;
+  }
+}
